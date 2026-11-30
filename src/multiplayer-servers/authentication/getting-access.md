@@ -43,11 +43,10 @@ For information on configuring custom SSO providers, see [Setup Third-Party OAut
 
 Users cannot create their own accounts. To grant a new team member access to GameFabric:
 
-1. Navigate to **Access Management > Users/Groups**
-2. Under the **Groups** section, click **Edit** on the group you want to add the user to
-3. In the group edit modal, click the **Users** tab
-4. Enter the user's email address
-5. Click **Add User**, then **Save**
+1. Navigate to **Access Management > Groups**
+2. Open the ⋮ menu of the group you want to add the user to, and select **Edit**
+3. In the **Members** field, enter the user's email address
+4. Press Enter or click **+**, then click **Save Changes**
 
 The user can now sign in using Google SSO (or your configured SSO provider) with that email address.
 
@@ -69,12 +68,11 @@ For detailed information on configuring permissions, see [Editing Permissions](/
 
 To revoke a user's access to GameFabric:
 
-1. Navigate to **Access Management > Users/Groups**
-2. Under the **Users** tab, click **Edit** on the user
-3. Remove all group assignments
-4. Click **Save**
+1. Navigate to **Access Management > Users**
+2. Open the ⋮ menu of the user, and select **Remove from all groups**
+3. Confirm with **Remove**
 
-Alternatively, edit each group individually and remove the user from the **Users** tab.
+Alternatively, edit each group individually and remove the user from the **Members** field.
 
 ::: warning Complete offboarding
 For proper offboarding, ensure the user is removed from all groups. Users not assigned to any group cannot sign in. A user who is off-boarded from the organization's SSO provider is also automatically excluded from accessing GameFabric.

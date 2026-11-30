@@ -23,14 +23,16 @@ Before setting up a Third-Party OIDC Provider, ensure the following conditions a
 To be able to setup a new OIDC Provider, associated role of the active user must have "GET" and "POST" permissions for the "Providers" resource.
 This can be configured on RBAC page of the GameFabric UI.
 
-You may check which group(s) a user belongs to from "Users/Groups" page (under "Access Management").
-You may also add/remove user(s) from/to group(s) on the "Users/Groups" page.
+You may check which group(s) a user belongs to from the "Users" page (under "Access Management").
+You may also add/remove user(s) from/to group(s) on the "Groups" page.
 
 Navigate to "Access Management" from the Sidebar Menu, and then into the "Roles" page.
-In the list of roles, find the one you want to modify and click "Edit".
+In the list of roles, find the one you want to modify, open its ⋮ menu, and click "Edit".
 
-The user interface shows you a matrix of "Role - Resource" configurations.
-Scroll down to the "Providers" resource, and make sure that "GET" and "POST" permissions are ticked.
+The user interface shows the role's permissions, grouped by area.
+Search for "providers" (in the "Admin Area" group), turn on the **HTTP methods** switch, and make sure that "Get" and "Post" are ticked.
+Alternatively, set the access level of "Providers" to "Manage", which includes both.
+Click **Save changes**.
 
 ![Role Resource Matrix Screenshot](images/authentication/create-oidc-provider-role-resource-matrix.png)
 

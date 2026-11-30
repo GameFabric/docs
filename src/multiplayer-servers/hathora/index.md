@@ -59,9 +59,9 @@ Before starting the migration:
 
 Create a [Service Account](/multiplayer-servers/authentication/service-accounts#managing-service-accounts) for programmatic API access (replaces Hathora API Tokens):
 
-1. Navigate to **Access Management > Users/Groups**
-2. Create a Service Account for API access
-3. Assign appropriate permissions
+1. Navigate to **Access Management > Service Accounts**
+2. Click **Add Service Account**
+3. Select groups that grant appropriate permissions
 4. Store the generated credentials securely
 
 See [Service Accounts](/multiplayer-servers/authentication/service-accounts) for details.
