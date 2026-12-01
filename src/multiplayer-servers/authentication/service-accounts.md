@@ -4,25 +4,27 @@ Service Accounts are required to push images and interact with the GameFabric RE
 
 ## Managing Service Accounts
 
-To manage Service Accounts, navigate to the **Access Management** section of the UI, and select the **Users/Groups** page.
+To manage Service Accounts, navigate to the **Access Management** section of the UI, and select the **Service Accounts** page.
 
 ![RBAC_Groups_Users.png](images/authentication/RBAC_Groups_Users.png)
 
-Click the **Create Service Account** button at the top right of the **Service Accounts** box.
+Click the **Add Service Account** button at the top right of the page.
 
 ![RBAC_Service_Accounts_Name.png](images/authentication/RBAC_Service_Accounts_Name.png)
 
-The first step prompts you to define the username for that Service Account. Once confirmed, the account is created and a password is generated.
+In the **Create service account** drawer, enter a **Name** and select one or more **Groups**. The name becomes the client ID and can't be changed later.
+The Service Account gets its permissions from the roles of the selected groups. To use a Service Account for pushing container images, select the `default:image-providers` group.
+
+Click **Create & show credentials**. The account is created and a password is generated.
 Make sure to copy this password, as it is not shown again.
 
 ![RBAC_Service_Accounts_Password.png](images/authentication/RBAC_Service_Accounts_Password.png)
 
-Service Accounts need permissions. To use a Service Account for pushing container images, edit the
-`default:image-providers` group and add the full identifier of the new Service Account to it:
+To change the groups of an existing Service Account, open the ⋮ menu in its row and select **Edit**. Update the **Groups** field, for example to add `default:image-providers`, then click **Save changes**.
 
 ![RBAC_Groups_Image_Providers.png](images/authentication/RBAC_Groups_Image_Providers.png)
 
-If you lose the password for a Service Account, reset it by clicking the **Regenerate Password** button next to your Service Account.
+If you lose the password for a Service Account, open the ⋮ menu in its row and select **Regenerate password…**. Confirm with **Regenerate password**, then copy the new password.
 
 ![RBAC_Service_Accounts_Regen_Password.png](images/authentication/RBAC_Service_Accounts_Regen_Password.png)
 
