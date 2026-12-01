@@ -80,10 +80,10 @@ GameFabric stores monitoring data for a limited time.
 - **Retention**: 120 days
 - **Description**: GameFabric deletes [game server metrics](/multiplayer-servers/monitoring/game-server-metrics) after 120 days.
 
-### Metrics
+### Platform metrics
 
 - **Retention**: 120 days
-- **Description**: GameFabric deletes metrics in Grafana after 120 days.
+- **Description**: GameFabric deletes platform metrics in Grafana after 120 days.
 
 ## Additional information
 
