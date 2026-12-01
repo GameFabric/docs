@@ -15,7 +15,7 @@ For information on how users sign in and how to add new team members, see [Getti
 A group is a collection of users that can be assigned to roles.
 Existing groups are listed on the **Groups** page of the GameFabric UI.
 From here, you can view all groups, create new ones with **Add Group**, or edit existing groups.
-System groups can't be edited, but you can clone them.
+System groups, such as those starting with `default:`, can be edited and cloned, but not deleted. Roles that a system group gets from the installation itself can't be removed.
 ![groups-overview.png](images/permissions/groups-overview.png)
 
 ### Assign roles to a group
@@ -66,7 +66,7 @@ To set up a Third-Party OIDC Provider, refer to the [Setup Third-Party OAuth Int
 
 A role is a collection of permissions that can be assigned to groups.
 To edit roles, navigate to the **Access Management** section in the GameFabric UI and select the **Roles** page.
-To open a role, use the ⋮ menu next to it. Select **Edit** for custom roles, or **View** for system roles, which are read-only.
+To open a role, use the ⋮ menu next to it. Custom roles offer **Edit**, **Duplicate** and **Delete Role**. System roles, such as those starting with `default:`, are read-only: they offer **View** and **Duplicate**, and can't be deleted. To change a system role's permissions, duplicate it and edit the copy.
 ![roles-overview.png](images/permissions/roles-overview.png)
 
 Each role has a set of permissions that define the actions available to users or groups assigned to that role.
