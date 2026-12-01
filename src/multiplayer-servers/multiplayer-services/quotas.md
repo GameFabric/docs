@@ -66,6 +66,25 @@ Limits for [game server metrics](/multiplayer-servers/monitoring/game-server-met
 
 If a game server exceeds the sample limit or the series limit, GameFabric discards all metrics of that game server. See [Scraping and limits](/multiplayer-servers/monitoring/game-server-metrics#scraping-and-limits).
 
+## Data retention
+
+GameFabric stores monitoring data for a limited time.
+
+### Game server logs
+
+- **Retention**: 7 days
+- **Description**: GameFabric deletes game server logs after 7 days.
+
+### Game server metrics
+
+- **Retention**: 120 days
+- **Description**: GameFabric deletes [game server metrics](/multiplayer-servers/monitoring/game-server-metrics) after 120 days.
+
+### Metrics
+
+- **Retention**: 120 days
+- **Description**: GameFabric deletes metrics in Grafana after 120 days.
+
 ## Additional information
 
 For questions about increasing these limits or if you encounter other limitations not documented here, please contact GameFabric support.
