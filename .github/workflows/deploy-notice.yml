@@ -1,7 +1,7 @@
 name: Deploy Notice
 on:
-  pull_request:
-    types: [opened, reopened]
+  pull_request_target:
+    types: [opened, reopened, edited]
     branches:
       - main
 permissions:
