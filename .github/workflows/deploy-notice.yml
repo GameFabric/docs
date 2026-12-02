@@ -32,7 +32,6 @@ jobs:
                 '>',
                 '> Before merging, confirm that:',
                 '> - [ ] The content is final and ready to publish.',
-                '> - [ ] The **Build** check passed.',
                 '> - [ ] You checked the changed pages in a local preview (`yarn docs:dev`).',
               ].join('\n'),
             });
