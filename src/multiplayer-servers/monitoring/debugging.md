@@ -27,10 +27,10 @@ The Vessel UI may struggle with game servers that produce high log volumes. For 
 All game server logs, including those managed by Formations or Armadas, or those from restarted containers, can be found using the monitoring dashboards:
 
 1. Navigate to **Monitoring** in the GameFabric UI.
-1. Open the **Running Gameservers** dashboard.
-1. Click any matching pod name. This opens the **Gameserver Single Instance** dashboard.
+1. Open the **Running Game Servers** dashboard.
+1. Click any matching pod name. This opens the **Game Server Single Instance** dashboard.
 
-The **Gameserver Single Instance** dashboard shows all container logs, including all sidecar logs, automatically. There is nothing to select or configure.
+The **Game Server Single Instance** dashboard shows all container logs, including all sidecar logs, automatically. There is nothing to select or configure.
 
 ## Inspecting the game server object
 
@@ -138,14 +138,14 @@ For more details on building container images, see [Building a container image](
 
 For more details on adding custom sidecars, see [Sidecar Containers](/multiplayer-servers/architecture/sidecars#custom-sidecars).
 
-Once deployed, open the **Gameserver Single Instance** dashboard in [Monitoring](/multiplayer-servers/monitoring/introduction) and select the debug sidecar container to see the environment variables and game server object output.
+Once deployed, open the **Game Server Single Instance** dashboard in [Monitoring](/multiplayer-servers/monitoring/introduction) and select the debug sidecar container to see the environment variables and game server object output.
 
 ## Debugging the allocation flow
 
 If game servers are not being allocated as expected, increase the log verbosity of the [Allocation Sidecar](/multiplayer-servers/multiplayer-services/server-allocation/automatically-registering-game-servers):
 
 1. Set the `LOG_LEVEL` environment variable on the Allocation Sidecar container to `debug`.
-1. Check the Allocation Sidecar logs in the **Gameserver Single Instance** dashboard.
+1. Check the Allocation Sidecar logs in the **Game Server Single Instance** dashboard.
 
 At `debug` level, the Allocation Sidecar logs the full allocation payload from your matchmaker. At `info` level (the default), it logs registration events including the game server address, callback address, and configured [attributes](/multiplayer-servers/multiplayer-services/server-allocation/automatically-registering-game-servers#attributes).
 
