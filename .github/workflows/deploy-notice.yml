@@ -1,0 +1,27 @@
+name: Deploy Notice
+on:
+  pull_request:
+    types: [opened, reopened]
+    branches:
+      - main
+permissions:
+  pull-requests: write
+jobs:
+  notice:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post deploy warning
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const marker = '<!-- deploy-notice -->';
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            if (comments.some(c => c.body && c.body.includes(marker))) return;
+            await github.rest.issues.createComment({
+              owner,
+              repo,
+              issue_number,
+              body: `${marker}\n> [!WARNING]\n> Merging this PR into \`main\` deploys it to the live documentation site right away. Make sure the content is ready to publish.`,
+            });
