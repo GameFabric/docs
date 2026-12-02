@@ -23,5 +23,16 @@ jobs:
               owner,
               repo,
               issue_number,
-              body: `${marker}\n> [!WARNING]\n> Merging this PR into \`main\` deploys it to the live documentation site right away. Make sure the content is ready to publish.`,
+              body: [
+                marker,
+                '> [!CAUTION]',
+                '> ## 🚨 Merging this PR deploys to production 🚨',
+                '>',
+                '> **As soon as this PR is merged into `main`, its changes go live on the public documentation site.** There is no release step or second approval.',
+                '>',
+                '> Before merging, confirm that:',
+                '> - [ ] The content is final and ready to publish.',
+                '> - [ ] The **Build** check passed.',
+                '> - [ ] You checked the changed pages in a local preview (`yarn docs:dev`).',
+              ].join('\n'),
             });
