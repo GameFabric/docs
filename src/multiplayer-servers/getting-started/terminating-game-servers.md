@@ -1,5 +1,9 @@
 # Terminating game servers
 
+::: tip Vessel actions
+For a comparison of the **Suspend**, **Restart**, **Terminate Game Server**, and **Delete** actions for vessels, see [Vessel actions](/multiplayer-servers/getting-started/vessel-actions).
+:::
+
 ## Armadas
 
 ### Summary
