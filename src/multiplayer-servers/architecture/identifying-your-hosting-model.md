@@ -44,7 +44,7 @@ That also means that Vessels persist through game updates. Even if the underlyin
 between Bare Metal and Cloud, the Vessel does not need to be recreated.
 
 For development scenarios, it is also possible to create standalone Vessels, without an associated Formation, allowing
-to customize all aspects of the game server deployment. These standalone Vessels have their own kind in the monitoring
+to customize all aspects of the game server deployment. These standalone Vessels have their own `kind` in the Grafana 
 dashboards. For details, see [Deployment kinds](#deployment-kinds).
 
 Formations and Vessels have the benefit of allowing custom configuration per individual game server. Since Formations
