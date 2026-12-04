@@ -99,5 +99,5 @@ In the UI, a Vessel that a Formation controls looks and behaves like a standalon
 ::: warning Kind of Vessels in a Formation
 In the [Grafana dashboards](/multiplayer-servers/monitoring/dashboards) supplied by GameFabric Monitoring, the `kind` of a Vessel controlled by a Formation is `formation`, not `vessel`. Only the `kind` of standalone Vessels is `vessel`. Armadas behave the same way: the `kind` of Armadas controlled by an ArmadaSet are `armadaset` while standalone Armadas are `armada`.
 
-To find a Vessel of a Formation in a dashboard, set **Kind** to `formation` and select the name of the Formation.
+To find a Vessel controlled by a Formation in a Grafana dashboard, set the `kind` dashboard dropdown to `formation` and select the name of the Formation in the `name` dashboard dropdown.
 :::
