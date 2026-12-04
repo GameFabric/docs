@@ -97,7 +97,7 @@ GameFabric has four kinds of deployments. Two belong to each hosting model:
 In the UI, a Vessel that a Formation controls looks and behaves like a standalone Vessel. You can open, edit, and restart it in the same way.
 
 ::: warning Kind of Vessels in a Formation
-In the monitoring dashboards, a Vessel that a Formation controls has the kind `formation`, not `vessel`. Only standalone Vessels have the kind `vessel`. Armadas behave the same way: the Armadas of an ArmadaSet have the kind `armadaset`.
+In the Grafana dashboards supplied by GameFabric Monitoring, the `kind` of a Vessel controlled by a Formation is `formation`, not `vessel`. Only the `kind` of standalone Vessels is `vessel`. Armadas behave the same way: the `kind` of Armadas controlled by an ArmadaSet are `armadaset` while standalone Armadas are `armada`.
 
 To find a Vessel of a Formation in a dashboard, set **Kind** to `formation` and select the name of the Formation.
 :::
