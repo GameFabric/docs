@@ -43,7 +43,7 @@ new Vessel should be created or an old one deleted.
 That also means that Vessels persist through game updates. Even if the underlying game server is being migrated, e.g.
 between Bare Metal and Cloud, the Vessel does not need to be recreated.
 
-For development scenarios, it is also possible to create individual Vessels, without an associated Formation, allowing
+For development scenarios, it is also possible to create standalone Vessels, without an associated Formation, allowing
 to customize all aspects of the game server deployment. These standalone Vessels have their own kind in the monitoring
 dashboards. For details, see [Deployment kinds](#deployment-kinds).
 
