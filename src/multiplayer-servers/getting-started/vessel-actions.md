@@ -21,24 +21,20 @@ A game server that is not allocated stops right away, within the `Termination Gr
 
 ## Delete
 
-Use **Delete** to remove a vessel and its game server permanently.
-
-Allocated game servers with connected players are deleted without warning or waiting time. The vessel does not come back. To run the game server again, you must create a new vessel.
+Use **Delete** to remove a vessel and its game server permanently. The vessel does not come back. To run the game server again, you must create a new vessel.
 
 ## Terminate Game Server
 
-Use **Terminate Game Server** when a game server does not respond and a graceful shutdown is not an option.
-
-Allocated game servers with connected players are stopped without warning or waiting time. The shutdown ignores shutdown hints, so players are disconnected immediately. The vessel stays in place, and GameFabric creates a new game server for it.
+Use **Terminate Game Server** when a game server does not respond and a graceful shutdown is not an option. The shutdown ignores shutdown hints. The vessel itself is not affected.
 
 ## Restart
 
 Use **Restart** to stop the game server once and start a new one, without changing the vessel.
 
-Allocated game servers with connected players receive a shutdown hint with the reason `UserInitiated` and time to exit gracefully. The time is the **User Initiated** value under `Settings` > `Advanced` > `Shutdown Notification`. It defaults to 300 seconds. After the game server exits, the vessel returns to `Pending` and GameFabric creates a new game server.
+Allocated game servers receive a shutdown hint with the reason `UserInitiated`. The time to exit is the **User Initiated** value under `Settings` > `Advanced` > `Shutdown Notification`. It defaults to 300 seconds.
 
 ## Suspend
 
 Use **Suspend** to stop the game server of a vessel without starting a new one, for example while you investigate an issue or to save capacity.
 
-Allocated game servers with connected players are shut down gracefully, the same way as for a restart. After the game server exits, the vessel moves to `Suspended` and no game server runs. When you start the vessel again, it returns to `Pending` and starts normally.
+The game server shuts down gracefully, the same way as for a restart. No new game server is created in its place until you start the vessel again.
