@@ -94,7 +94,7 @@ GameFabric has four kinds of deployments. Two belong to each hosting model:
 - [Formation](/multiplayer-servers/getting-started/glossary#formation) (Persistent Servers): a template for a group of Vessels.
 - [Vessel](/multiplayer-servers/getting-started/glossary#vessel) (Persistent Servers): a single named game server. A Vessel is either standalone or controlled by a Formation.
 
-In the UI, a Vessel that a Formation controls looks and behaves like a standalone Vessel. You can open, edit, and restart it in the same way.
+In the UI, a Vessel controlled by a Formation looks and behaves like a standalone Vessel. You can open, edit, and restart it in the same way.
 
 ::: warning Kind of Vessels in a Formation
 In the [Grafana dashboards](/multiplayer-servers/monitoring/dashboards) supplied by GameFabric Monitoring, the `kind` of a Vessel controlled by a Formation is `formation`, not `vessel`. Only the `kind` of standalone Vessels is `vessel`. Armadas behave the same way: the `kind` of Armadas controlled by an ArmadaSet are `armadaset` while standalone Armadas are `armada`.
