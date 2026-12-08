@@ -43,8 +43,9 @@ new Vessel should be created or an old one deleted.
 That also means that Vessels persist through game updates. Even if the underlying game server is being migrated, e.g.
 between Bare Metal and Cloud, the Vessel does not need to be recreated.
 
-For development scenarios, it is also possible to create individual Vessels, without an associated Formation, allowing
-to customize all aspects of the game server deployment.
+For development scenarios, it is also possible to create standalone Vessels, without an associated Formation, allowing
+to customize all aspects of the game server deployment. These standalone Vessels have their own `kind` in the Grafana
+dashboards. For details, see [Deployment kinds](#deployment-kinds).
 
 Formations and Vessels have the benefit of allowing custom configuration per individual game server. Since Formations
 are not scaled up automatically, there is no resource waste, as only the exact number of game servers is being run that
@@ -83,3 +84,20 @@ software takes some time to start up. The caveat is that they have to be started
 for the individual game session via the allocation request, not through command-line parameters. To allow this level
 of scale, Armadas also only report aggregated information about the game servers within them, which can be inconvenient
 for development workflows. In these scenarios, it is recommended to use Formations or even individual Vessels.
+
+## Deployment kinds
+
+GameFabric has four kinds of deployments. Two belong to each hosting model:
+
+- [Armada](/multiplayer-servers/getting-started/glossary#armada) (Dynamic Fleets): automatically scaled game servers within one Region.
+- [ArmadaSet](/multiplayer-servers/getting-started/glossary#armadaset) (Dynamic Fleets): a set of Armadas that share the same configuration, one for each Region.
+- [Formation](/multiplayer-servers/getting-started/glossary#formation) (Persistent Servers): a template for a group of Vessels.
+- [Vessel](/multiplayer-servers/getting-started/glossary#vessel) (Persistent Servers): a single named game server. A Vessel is either standalone or controlled by a Formation.
+
+In the UI, a Vessel controlled by a Formation looks and behaves like a standalone Vessel. You can open, edit, and restart it in the same way.
+
+::: warning Kind of Vessels in a Formation
+In the [Grafana dashboards](/multiplayer-servers/monitoring/dashboards) supplied by GameFabric Monitoring, the `kind` of a Vessel controlled by a Formation is `formation`, not `vessel`. Only the `kind` of standalone Vessels is `vessel`. Armadas behave the same way: the `kind` of Armadas controlled by an ArmadaSet is `armadaset` and the `kind` of standalone Armadas is `armada`.
+
+To find a Vessel controlled by a Formation in a Grafana dashboard, set the `kind` dashboard dropdown to `formation` and select the name of the Formation in the `name` dashboard dropdown.
+:::
