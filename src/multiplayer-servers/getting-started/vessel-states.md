@@ -83,6 +83,7 @@ You can read this field from the API or see it displayed in the GameFabric UI ne
 
 ## Related pages
 
+- [Vessel actions](/multiplayer-servers/getting-started/vessel-actions) — how Suspend, Restart, Terminate Game Server, and Delete affect a vessel.
 - [Terminating game servers](/multiplayer-servers/getting-started/terminating-game-servers) — how shutdown hints and grace periods work for vessels.
 - [Game server lifecycle](/multiplayer-servers/integration/game-server-lifecycle) — the Agones SDK states your game server reports (`Ready`, `Allocated`, `Shutdown`).
 - [Vessel (glossary)](/multiplayer-servers/getting-started/glossary#vessel) — definition and context.
