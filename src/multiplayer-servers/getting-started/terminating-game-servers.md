@@ -17,7 +17,7 @@ To keep the platform stable and secure, GameFabric regularly drains nodes, for e
 
 The deadline depends on the age of the game server. For details, see [Node maintenance eviction policy](/multiplayer-servers/production-workloads/requirements#node-maintenance-eviction-policy).
 
-The platform's node drain handling sets these shutdown hints, not the Armada. It sets them on all game servers on the drained node, both Armada-based and Vessel-based.
+GameFabric's node draining system sets shutdown hints on all allocated game servers running on a node that is scheduled for maintenance.
 
 For Armada game servers, the shutdown hint is the `g8c.io/shutdown-timestamp` annotation, which contains the deadline. Armada game servers do not receive a `g8c.io/shutdown-reason` annotation for these hints. Vessels receive `g8c.io/shutdown-reason` for shutdowns that GameFabric starts, as described in [Allocated vessels](#allocated-vessels).
 
