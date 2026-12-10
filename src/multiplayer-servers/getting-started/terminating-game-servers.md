@@ -17,9 +17,13 @@ To keep the platform stable and secure, GameFabric regularly drains nodes, for e
 
 The deadline depends on the age of the game server. For details, see [Node maintenance eviction policy](/multiplayer-servers/production-workloads/requirements#node-maintenance-eviction-policy).
 
+The platform's node drain handling sets these shutdown hints, not the Armada. It sets them on all game servers on the drained node, both Armada-based and Vessel-based.
+
+For Armada game servers, the shutdown hint is the `g8c.io/shutdown-timestamp` annotation, which contains the deadline. Armada game servers do not receive a `g8c.io/shutdown-reason` annotation for these hints. Vessels receive `g8c.io/shutdown-reason` for shutdowns that GameFabric starts, as described in [Allocated vessels](#allocated-vessels).
+
 A shutdown hint is a deadline, not a request to exit immediately. To avoid ending matches early, your game server should:
 
-1. Observe the shutdown hint on the Agones GameServer object.
+1. Observe the `g8c.io/shutdown-timestamp` annotation on the Agones GameServer object.
 1. Stop accepting new players or matches.
 1. Let the running match end, or notify players with an in-game countdown.
 1. Exit before the deadline is reached.
