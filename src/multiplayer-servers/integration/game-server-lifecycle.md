@@ -9,7 +9,7 @@ This page covers the Agones game server states your code signals through the SDK
 
 1. **Start:** The game server process launches and establishes communication with the Agones sidecar, [retrying transient connection failures](/multiplayer-servers/integration/your-game-server#connecting-to-the-agones-sidecar) while the sidecar is still starting.
 2. **Ready:** The server signals `Ready()` after initialization and when it is prepared to accept players.
-3. **Allocated:** The server should call `Allocate()` only when the first player has joined. While in this state, the server is guaranteed not to be shut down for maintenance or scaling.
+3. **Allocated:** The server should call `Allocate()` only when the first player has joined. While in this state, the server is protected from scale-down. During node maintenance, it receives a [shutdown hint](/multiplayer-servers/getting-started/terminating-game-servers#shutdown-hints-during-node-maintenance) with a deadline instead of being stopped immediately.
 4. **Shutdown or Return to Ready:** Once the last player leaves, call `Shutdown()` (or return to `Ready` for reuse if your design requires it).
 
 **Diagram of Game Server State Transitions:**

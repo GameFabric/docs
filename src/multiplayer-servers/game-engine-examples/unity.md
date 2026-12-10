@@ -84,8 +84,9 @@ public class GameServerLifecycle : MonoBehaviour
 
         if (_playerCount == 1)
             // Signal to GameFabric that this server is actively hosting a session.
-            // While allocated, the server is protected from being shut down
-            // for scaling or maintenance.
+            // While allocated, the server is protected from scale-down.
+            // During node maintenance, it receives a shutdown hint
+            // with a deadline instead of being stopped immediately.
             await _agones.Allocate();
     }
 
@@ -108,7 +109,7 @@ public class GameServerLifecycle : MonoBehaviour
 This follows the standard [Game Server Lifecycle](/multiplayer-servers/integration/game-server-lifecycle):
 
 1. **Ready** — after initialization, when the server can accept players
-2. **Allocated** — when the first player joins (server is protected from scaling/maintenance)
+2. **Allocated** — when the first player joins (server is protected from scale-down and receives a [shutdown hint](/multiplayer-servers/getting-started/terminating-game-servers#shutdown-hints-during-node-maintenance) during node maintenance)
 3. **Shutdown** — when the last player leaves
 
 ## Unity Dedicated Server Build
