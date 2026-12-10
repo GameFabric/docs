@@ -273,7 +273,7 @@ These hints are used when game servers need to shut down within a specific time 
 
 The reasons for a server to be told it should shut down are:
 
-* **Maintenance**: The Site the game server is running on is being put into maintenance and needs to be emptied.
+* **Maintenance**: The Site or node the game server is running on is being put into maintenance and needs to be emptied. This applies to Armadas and Vessels. See [Node maintenance eviction policy](/multiplayer-servers/production-workloads/requirements#node-maintenance-eviction-policy).
 * **Spec Change**: The game server configuration was updated (such as a new version being available), and the game
   server needs to shut down so that the new configuration can be applied.
 * **User Initiated**: A suspension or restart was triggered by a user through the GameFabric UI or API.

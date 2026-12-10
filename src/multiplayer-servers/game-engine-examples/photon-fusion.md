@@ -88,8 +88,9 @@ public async void OnPlayerJoined(NetworkRunner runner, PlayerRef player)
 
     if (_playerCount == 1)
         // Signal to GameFabric that this server is actively hosting a session.
-        // While allocated, the server is protected from being shut down
-        // for scaling or maintenance.
+        // While allocated, the server is protected from scale-down.
+        // During node maintenance, it receives a shutdown hint
+        // with a deadline instead of being stopped immediately.
         await _agones.Allocate();
 }
 

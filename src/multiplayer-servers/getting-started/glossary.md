@@ -315,7 +315,7 @@ An account used for accessing GameFabric programmatically. For details, see the 
 
 Shutdown hints are annotations on the Agones GameServer object that include a shutdown deadline. Your game server is expected to observe them and exit before the deadline.
 
-See [Vessel Shutdown Behavior](/multiplayer-servers/getting-started/terminating-game-servers#vessel-shutdown-behavior).
+Both Armada and Vessel game servers can receive shutdown hints. See [Terminating game servers](/multiplayer-servers/getting-started/terminating-game-servers).
 
 ## Sidecar
 
