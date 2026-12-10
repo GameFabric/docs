@@ -19,7 +19,7 @@ The deadline depends on the age of the game server. For details, see [Node maint
 
 GameFabric's node draining system sets shutdown hints on all allocated game servers running on a node that is scheduled for maintenance.
 
-For Armada game servers, the shutdown hint is the `g8c.io/shutdown-timestamp` annotation, which contains the deadline. Armada game servers do not receive a `g8c.io/shutdown-reason` annotation for these hints. Vessels receive `g8c.io/shutdown-reason` for shutdowns that GameFabric starts, as described in [Allocated vessels](#allocated-vessels).
+Agones GameServer objects (whether they're created by Armadas or Vessels) receive two annotations when a shutdown hint is applied. The `g8c.io/shutdown-reason` annotation explains why the shutdown occurs, such as `Maintenance`, `SpecChange` or `UserInitiated`. The `g8c.io/shutdown-timestamp` annotation contains a the time (in [RFC-3339 format](https://datatracker.ietf.org/doc/html/rfc3339)) at which the shutdown occurs.
 
 A shutdown hint is a deadline, not a request to exit immediately. To avoid ending matches early, your game server should:
 
